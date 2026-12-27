@@ -48,3 +48,26 @@
 ---
 
 ## Структура репозитория
+qa-junior-portfolio/
+
+├── README.md
+
+├── checklist/
+
+│   └── smoke-critical-path.csv
+
+├── test-cases/
+
+│   └── detailed-test-cases.md
+
+├── bug-reports/
+
+│   └── bugs.md
+
+├── postman/
+
+│   └── FakeStoreAPI_Collection.json
+
+└── resume/
+
+└── experience-block.txt
