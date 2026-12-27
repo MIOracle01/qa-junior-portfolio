@@ -49,25 +49,29 @@
 
 ## Структура репозитория
 qa-junior-portfolio/
-
 ├── README.md
-
 ├── checklist/
-
-│   └── smoke-critical-path.csv
-
+│└── smoke-critical-path.csv
 ├── test-cases/
-
-│   └── detailed-test-cases.md
-
+│└── detailed-test-cases.md
 ├── bug-reports/
-
-│   └── bugs.md
-
+│└── bugs.md
 ├── postman/
-
-│   └── FakeStoreAPI_Collection.json
-
+│└── FakeStoreAPI_Collection.json
 └── resume/
-
 └── experience-block.txt
+
+
+---
+
+## Найденные дефекты (кратко)
+
+- Оформление заказа с пустой корзиной (Critical)
+- Некорректные изображения товаров у `problem_user`
+- Невозможность удалить товар из корзины у `problem_user`
+- API возвращает 200 вместо 404 на несуществующий ID
+
+---
+
+**Автор**: Junior QA Engineer  
+**Дата**: Декабрь 2026
