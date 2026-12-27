@@ -1,0 +1,19 @@
+ID;Модуль;Проверка;Приоритет;Предусловия;Шаги;Ожидаемый результат;Статус
+SM-01;Login;Успешный вход standard_user;High;Открыт saucedemo.com;1. Ввести standard_user 2. Ввести secret_sauce 3. Нажать Login;Открывается страница Inventory;
+SM-02;Login;Блокировка locked_out_user;High;Открыт saucedemo.com;1. Ввести locked_out_user 2. Ввести secret_sauce 3. Нажать Login;Сообщение "Sorry, this user has been locked out.";
+SM-03;Login;Неверный пароль;High;Открыт saucedemo.com;1. Ввести standard_user 2. Ввести wrong_pass 3. Нажать Login;Ошибка "Username and password do not match";
+SM-04;Inventory;Отображение списка товаров;High;Авторизован standard_user;1. Проверить наличие товаров на странице;Отображается ≥ 6 товаров с названием, ценой и кнопкой Add to cart;
+SM-05;Inventory;Сортировка Name A-Z;Medium;Авторизован standard_user;1. Выбрать сортировку Name (A to Z);Товары отсортированы по названию A→Z;
+SM-06;Cart;Добавление товара в корзину;High;Авторизован standard_user;1. Нажать Add to cart у Sauce Labs Backpack 2. Проверить badge корзины;Badge = 1, кнопка меняется на Remove;
+SM-07;Cart;Удаление товара из корзины;High;Товар добавлен в корзину;1. Нажать Remove 2. Проверить badge;Badge исчезает или = 0;
+SM-08;Cart;Переход в корзину;High;Товар добавлен;1. Кликнуть на иконку корзины;Открывается страница Your Cart с товаром;
+SM-09;Checkout;Оформление заказа (happy path);Critical;Товар в корзине;1. Checkout → заполнить First/Last/Zip → Continue → Finish;Страница Checkout: Complete!;
+SM-10;Checkout;Оформление пустой корзины;Critical;Корзина пустая;1. Перейти в Cart 2. Нажать Checkout;Система должна блокировать оформление (ожидается ошибка);
+SM-11;Checkout;Валидация пустого First Name;High;Товар в корзине;1. Checkout → оставить First Name пустым → Continue;Ошибка "Error: First Name is required";
+SM-12;API;GET /products (список);High;Postman;1. GET https://fakestoreapi.com/products;Статус 200, массив товаров;
+SM-13;API;GET /products/{id} существующий;High;Postman;1. GET /products/1;Статус 200, объект товара;
+SM-14;API;GET /products/{id} несуществующий;High;Postman;1. GET /products/99999;Ожидается 404 (фактически 200 — баг);
+SM-15;API;POST /products;Medium;Postman;1. POST /products с валидным телом;Статус 200/201, возвращён объект;
+SM-16;SQL;Проверка заказа через JOIN;Medium;Есть данные заказа;1. Выполнить SQL с JOIN orders + users + products;Возвращаются корректные данные заказа;
+SM-17;UI;Logout;Medium;Авторизован;1. Меню → Logout;Возврат на страницу Login;
+SM-18;problem_user;Изображения товаров;Medium;Логин problem_user;1. Открыть Inventory;Все изображения товаров корректные (фактически — баг);
